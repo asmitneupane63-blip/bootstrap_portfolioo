@@ -1,0 +1,608 @@
+/* ============================================================
+   bootstrap.css - Bootstrap-themed CSS for Asmit Neupane Portfolio
+   Author: Asmit Neupane
+   Description: Overrides and extensions for Bootstrap 5 to match
+                the custom style.css design. Import AFTER Bootstrap CDN.
+   ============================================================ */
+
+/* ---------- CSS Variables (matching style.css palette) ---------- */
+:root {
+  --bs-primary: #2563eb;
+  --bs-body-font-family: 'Poppins', sans-serif;
+  --bs-body-bg: #f8fafc;
+  --bs-body-color: #334155;
+  --accent: #2563eb;
+  --primary-dark: #1f2937;
+  --border-color: #e2e8f0;
+  --card-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  --radius: 12px;
+  --transition: 0.25s ease;
+}
+
+/* ---------- Base ---------- */
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #f8fafc;
+  color: #334155;
+}
+
+/* ---------- Dark Mode ---------- */
+body.dark-mode {
+  background-color: #0f172a;
+  color: #cbd5e1;
+}
+
+body.dark-mode .navbar {
+  background-color: #0f172a !important;
+  border-bottom-color: #1e293b;
+}
+
+body.dark-mode .card {
+  background-color: #1e293b;
+  border-color: #334155;
+}
+
+body.dark-mode .footer-section {
+  background-color: #0f172a;
+}
+
+body.dark-mode h1, body.dark-mode h2,
+body.dark-mode h3, body.dark-mode h4 {
+  color: #f1f5f9;
+}
+
+/* ============================================================
+   NAVBAR OVERRIDES
+   ============================================================ */
+.navbar {
+  background-color: #ffffff !important;
+  border-bottom: 1px solid #e2e8f0;
+  box-shadow: 0 1px 8px rgba(0,0,0,0.06);
+}
+
+.navbar-brand {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1f2937 !important;
+}
+
+.navbar-brand span {
+  color: #2563eb;
+}
+
+.navbar-nav .nav-link {
+  color: #334155 !important;
+  font-weight: 500;
+  font-size: 0.9rem;
+  border-radius: 6px;
+  padding: 0.4rem 0.9rem !important;
+  transition: all var(--transition);
+}
+
+.navbar-nav .nav-link:hover,
+.navbar-nav .nav-link.active {
+  color: #2563eb !important;
+  background-color: #eff6ff;
+}
+
+/* Dark mode toggle in navbar */
+#darkModeBtn {
+  background: none;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 0.35rem 0.6rem;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #334155;
+  transition: all var(--transition);
+}
+
+#darkModeBtn:hover {
+  background-color: #eff6ff;
+  border-color: #2563eb;
+}
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 100%);
+  display: flex;
+  align-items: center;
+  padding-top: 70px;
+}
+
+.hero-greeting {
+  font-size: 1rem;
+  color: #2563eb;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.hero-name {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.hero-title {
+  font-size: 1.1rem;
+  color: #64748b;
+}
+
+.hero-intro {
+  color: #334155;
+  font-size: 1rem;
+}
+
+/* Profile image */
+.profile-img-container {
+  width: 300px;
+  height: 300px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #dbeafe, #bfdbfe);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid #ffffff;
+  box-shadow: 0 8px 32px rgba(37, 99, 235, 0.2);
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.profile-img-container img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-placeholder {
+  font-size: 5rem;
+  color: #2563eb;
+}
+
+/* ============================================================
+   BUTTONS OVERRIDES
+   ============================================================ */
+.btn-accent {
+  background-color: #2563eb;
+  color: #ffffff;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.75rem;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-accent:hover {
+  background-color: #1d4ed8;
+  border-color: #1d4ed8;
+  color: #ffffff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
+}
+
+.btn-outline-accent {
+  background-color: transparent;
+  color: #2563eb;
+  border: 2px solid #2563eb;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 0.9rem;
+  padding: 0.65rem 1.75rem;
+  transition: all var(--transition);
+  text-decoration: none;
+}
+
+.btn-outline-accent:hover {
+  background-color: #2563eb;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+
+/* ============================================================
+   CARD OVERRIDES
+   ============================================================ */
+.card {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px !important;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  transition: transform var(--transition), box-shadow var(--transition);
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+/* ============================================================
+   STATS SECTION
+   ============================================================ */
+.stats-section {
+  background-color: #ffffff;
+  border-top: 1px solid #e2e8f0;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 3rem 0;
+}
+
+.stat-item h3 {
+  font-size: 2.25rem;
+  color: #2563eb;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.stat-item p {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin: 0;
+}
+
+/* ============================================================
+   SKILL PILLS
+   ============================================================ */
+.skill-pill {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 1.25rem;
+  text-align: center;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: #1f2937;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+  transition: all var(--transition);
+  display: block;
+  width: 100%;
+}
+
+.skill-pill:hover {
+  border-color: #2563eb;
+  color: #2563eb;
+  transform: translateY(-3px);
+  box-shadow: 0 6px 20px rgba(37, 99, 235, 0.15);
+}
+
+.skill-pill i {
+  display: block;
+  font-size: 1.75rem;
+  margin-bottom: 0.5rem;
+  color: #2563eb;
+}
+
+/* ============================================================
+   PROGRESS BAR OVERRIDES
+   ============================================================ */
+.skill-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 0.4rem;
+}
+
+.progress {
+  height: 8px;
+  border-radius: 99px;
+  background-color: #e2e8f0;
+  margin-bottom: 1.25rem;
+}
+
+.progress-bar {
+  background: linear-gradient(90deg, #2563eb, #60a5fa);
+  border-radius: 99px;
+  width: 0;            /* Animated by JS */
+  transition: width 1.2s ease;
+}
+
+/* ============================================================
+   BADGE OVERRIDES
+   ============================================================ */
+.tech-badge {
+  display: inline-block;
+  padding: 0.2rem 0.75rem;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  background-color: #eff6ff;
+  color: #2563eb;
+  border: 1px solid #bfdbfe;
+  margin: 0.15rem;
+}
+
+/* ============================================================
+   BLOG IMAGE PLACEHOLDER
+   ============================================================ */
+.blog-img-placeholder {
+  height: 160px;
+  background: linear-gradient(135deg, #dbeafe, #eff6ff);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2.5rem;
+  color: #2563eb;
+  border-radius: 12px 12px 0 0;
+}
+
+.blog-date {
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+
+/* ============================================================
+   SECTION HEADERS
+   ============================================================ */
+.section-title {
+  font-size: 2rem;
+  font-weight: 600;
+  color: #1f2937;
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.section-subtitle {
+  text-align: center;
+  color: #64748b;
+  margin-bottom: 3rem;
+  font-size: 0.95rem;
+}
+
+.accent {
+  color: #2563eb;
+}
+
+/* ============================================================
+   PAGE HEADER
+   ============================================================ */
+.page-header {
+  background: linear-gradient(135deg, #1f2937 0%, #1e3a5f 100%);
+  padding: 5rem 0 3rem;
+  text-align: center;
+  color: #ffffff;
+  margin-top: 0;
+}
+
+.page-header h1 {
+  color: #ffffff;
+  font-size: 2.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.page-header p {
+  color: #94a3b8;
+  margin: 0;
+}
+
+/* ============================================================
+   TIMELINE (About page)
+   ============================================================ */
+.timeline {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background-color: #e2e8f0;
+}
+
+.timeline-item {
+  position: relative;
+  margin-bottom: 2rem;
+}
+
+.timeline-item::before {
+  content: '';
+  position: absolute;
+  left: -2.45rem;
+  top: 0.35rem;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 2px #2563eb;
+}
+
+.timeline-year {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #2563eb;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Education card border accent */
+.education-card {
+  border-left: 4px solid #2563eb !important;
+  border-radius: 0 12px 12px 0 !important;
+}
+
+/* Interest chips */
+.interest-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 99px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #334155;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+}
+
+/* ============================================================
+   CONTACT PAGE
+   ============================================================ */
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  background: #eff6ff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  color: #2563eb;
+  flex-shrink: 0;
+}
+
+.contact-label {
+  font-size: 0.85rem;
+  color: #64748b;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-weight: 600;
+  margin-bottom: 0.1rem;
+}
+
+/* Form input overrides */
+.form-control, .form-select {
+  border: 1px solid #e2e8f0;
+  border-radius: 8px;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.9rem;
+  color: #334155;
+  background-color: #f8fafc;
+  padding: 0.65rem 0.9rem;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-control.error {
+  border-color: #ef4444;
+}
+
+.form-label {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.error-msg {
+  color: #ef4444;
+  font-size: 0.8rem;
+  display: none;
+  margin-top: 0.25rem;
+}
+
+.error-msg.visible {
+  display: block;
+}
+
+#formSuccess {
+  display: none;
+  background-color: #f0fdf4;
+  border: 1px solid #86efac;
+  border-radius: 8px;
+  padding: 1rem;
+  color: #166534;
+  font-size: 0.9rem;
+  margin-top: 1rem;
+  text-align: center;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+.footer-section {
+  background-color: #1f2937;
+  color: #94a3b8;
+  padding: 2.5rem 0;
+  text-align: center;
+}
+
+.footer-section .name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.footer-links a {
+  color: #94a3b8;
+  text-decoration: none;
+  font-size: 0.875rem;
+  transition: color var(--transition);
+}
+
+.footer-links a:hover {
+  color: #ffffff;
+}
+
+/* ============================================================
+   SCROLL TO TOP
+   ============================================================ */
+#scrollTopBtn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: #2563eb;
+  color: #ffffff;
+  border: none;
+  cursor: pointer;
+  font-size: 1.1rem;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 4px 12px rgba(37, 99, 235, 0.35);
+  transition: all var(--transition);
+  z-index: 999;
+}
+
+#scrollTopBtn:hover {
+  background-color: #1d4ed8;
+  transform: translateY(-3px);
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.fade-in-up {
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+.hero-greeting  { animation-delay: 0.1s; opacity: 0; }
+.hero-name      { animation-delay: 0.2s; opacity: 0; }
+.hero-title     { animation-delay: 0.3s; opacity: 0; }
+.hero-intro     { animation-delay: 0.4s; opacity: 0; }
+.hero-buttons   { animation-delay: 0.5s; opacity: 0; }
+
+/* ============================================================
+   RESPONSIVE OVERRIDES
+   ============================================================ */
+@media (max-width: 768px) {
+  .hero-name {
+    font-size: 2rem;
+  }
+
+  .hero-section {
+    padding-top: 80px;
+  }
+
+  .profile-img-container {
+    width: 220px;
+    height: 220px;
+  }
+}
